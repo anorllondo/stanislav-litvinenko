@@ -105,29 +105,57 @@
 })();
 
 (() => {
+  const form = document.querySelector('#consultation-form');
   const prepare = document.querySelector('#prepare');
   const panel = document.querySelector('#draft-panel');
   const draft = document.querySelector('#draft');
-  const topic = document.querySelector('#topic');
-  const notes = document.querySelector('#notes');
-  const status = document.querySelector('#copy-status');
+  const formStatus = document.querySelector('#form-status');
+  const copyStatus = document.querySelector('#copy-status');
+  const fields = form.elements;
+  const name = fields.namedItem('name');
+  const message = fields.namedItem('message');
+
+  function validateText() {
+    name.setCustomValidity(name.value.trim() ? '' : 'Please enter a name.');
+    message.setCustomValidity(message.value.trim() ? '' : 'Please provide a brief outline.');
+  }
 
   prepare.hidden = false;
-  prepare.addEventListener('click', () => {
-    const outline = notes.value.trim();
-    draft.value = ['Consultation enquiry', 'Topic: ' + topic.value, outline].filter(Boolean).join('\n\n');
-    status.textContent = '';
+  form.addEventListener('input', () => {
+    validateText();
+    formStatus.textContent = '';
+    copyStatus.textContent = '';
+    panel.hidden = true;
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    validateText();
+    if (!form.reportValidity()) return;
+
+    const company = fields.namedItem('company').value.trim();
+    const lines = [
+      'Consultation enquiry',
+      'Name: ' + name.value.trim(),
+      'Email: ' + fields.namedItem('email').value.trim(),
+      company && 'Company: ' + company,
+      'Consultation topic: ' + fields.namedItem('topic').value,
+      message.value.trim(),
+    ];
+    draft.value = lines.filter(Boolean).join('\n\n');
+    copyStatus.textContent = '';
     panel.hidden = false;
+    formStatus.textContent = 'Draft prepared. Information stays on this page.';
     draft.focus();
   });
   document.querySelector('#copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
-      status.textContent = 'Draft copied.';
+      copyStatus.textContent = 'Draft copied.';
     } catch {
       draft.focus();
       draft.select();
-      status.textContent = 'Draft selected. Use your device’s copy command.';
+      copyStatus.textContent = 'Draft selected. Use your device’s copy command.';
     }
   });
+
 })();

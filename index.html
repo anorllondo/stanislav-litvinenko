@@ -110,23 +110,31 @@
           <h2 id="contact-title" data-reveal>Let’s talk it <em>through.</em></h2>
           <p class="contact-intro" data-reveal>Start with the outcome you want and any upcoming deadlines.</p>
         </div>
-        <div class="enquiry" data-reveal>
-          <p id="demo-note">Demo enquiry builder. Use sample information. Your draft stays on this page.</p>
-          <label for="topic">What would you like to discuss?</label>
-          <select id="topic">
-            <option>Commercial dispute</option><option>Contract or transaction</option><option>Negotiation or settlement</option><option>Something else</option>
-          </select>
-          <label for="notes">A brief outline</label>
-          <textarea id="notes" rows="3" maxlength="800" placeholder="What outcome are you looking for?" aria-describedby="demo-note"></textarea>
-          <button type="button" class="button button-light" id="prepare" hidden>Prepare a draft</button>
-          <noscript><p>Enable JavaScript to assemble and copy your draft.</p></noscript>
-          <div class="draft" id="draft-panel" hidden>
-            <label for="draft">Your enquiry draft</label>
-            <textarea id="draft" rows="5" readonly></textarea>
-            <button type="button" class="button button-outline" id="copy">Copy draft</button>
-            <p id="copy-status" role="status"></p>
+        <form class="consultation-form" id="consultation-form" aria-describedby="consultation-hint" autocomplete="off">
+          <p class="form-note" id="consultation-hint">Demo. Use sample information.</p>
+          <div class="form-pair">
+            <label>Name<input name="name" type="text" maxlength="100" required></label>
+            <label>Email<input name="email" type="email" maxlength="254" required></label>
           </div>
-        </div>
+          <div class="form-pair">
+            <label>Company (optional)<input name="company" type="text" maxlength="120"></label>
+            <label>Consultation topic
+              <select name="topic"><option>Commercial dispute</option><option>Contract or transaction</option><option>Negotiation or settlement</option><option>Something else</option></select>
+            </label>
+          </div>
+          <label>A brief outline<textarea name="message" rows="3" maxlength="800" required></textarea></label>
+          <div class="form-actions">
+            <button type="submit" class="button button-light" id="prepare" hidden>Prepare a draft</button>
+            <p class="form-note" id="form-status" role="status"></p>
+          </div>
+          <noscript><p class="form-note">Enable JavaScript to prepare and copy your draft.</p></noscript>
+          <div class="form-draft" id="draft-panel" hidden>
+            <label for="draft">Your enquiry draft</label>
+            <textarea id="draft" rows="5" readonly data-lenis-prevent></textarea>
+            <button type="button" class="button button-outline" id="copy">Copy draft</button>
+            <p class="form-note" id="copy-status" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
